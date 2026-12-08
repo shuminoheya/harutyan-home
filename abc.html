@@ -2,66 +2,79 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>i-mobile 広告表示テスト（完全版）</title>
+  <title>全形状広告（横長・縦長・正方形）完全統合HTML</title>
+
+  <!-- サイト独自スクリプト（動的広告・リンク制御用） -->
+  <script type="text/javascript" src="https://googleapis.com"></script>
+  <script type="text/javascript" src="https://nicozon.net"></script>
+
+  <!-- MicroAd COMPASS 広告タグ -->
+  <script type="text/javascript">
+    var microadCompass = microadCompass || {};
+    microadCompass.queue = microadCompass.queue || [];
+  </script>
+  <script type="text/javascript" charset="UTF-8" src="https://microad.net" onload="new microadCompass.AdInitializer().initialize();" async></script>
+
   <style>
     body {
       font-family: sans-serif;
       margin: 20px;
-      background-color: #f9f9f9;
+      background-color: #f4f4f4;
     }
-    .ad-section {
-      margin-bottom: 30px;
-      padding: 15px;
-      background-color: #fff;
-      border: 1px solid #ddd;
+    .ad-group {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 16px;
+      margin-bottom: 24px;
     }
-    .ad-label {
-      font-size: 12px;
-      color: #666;
-      margin-bottom: 8px;
+    .ad-title {
+      font-size: 14px;
       font-weight: bold;
+      color: #333;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
-    .banner-row {
+    .ad-row {
       display: flex;
       gap: 20px;
       flex-wrap: wrap;
+      align-items: flex-start;
     }
   </style>
 </head>
 <body>
 
-  <h1>i-mobile 広告枠一覧（5箇所）</h1>
-
-  <!-- 1. ヘッダー右上のバナー枠 -->
-  <div class="ad-section">
-    <div class="ad-label">1. ヘッダーバナー（asid: 51932）</div>
+  <!-- 1. 横長バナー（ヘッダー右上：asid 51932） -->
+  <div class="ad-group">
+    <div class="ad-title">1. 横長バナー枠（asid: 51932）</div>
     <div id="im-29f50f245df64c18be7312df114eb76e">
       <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
       <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:51932,type:"banner",display:"inline",elementid:"im-29f50f245df64c18be7312df114eb76e"})</script>
     </div>
   </div>
 
-  <!-- 2. サイドバーのバナー枠（2箇所） -->
-  <div class="ad-section">
-    <div class="ad-label">2-1. サイドバー上部（asid: 51931）</div>
-    <div id="im-d4fab33588484e92bf5d1878858cc083">
-      <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
-      <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:51931,type:"banner",display:"inline",elementid:"im-d4fab33588484e92bf5d1878858cc083"})</script>
+  <!-- 2. 縦長バナー（サイドバー上部・下部：asid 51931 / 1327927） -->
+  <div class="ad-group">
+    <div class="ad-title">2. 縦長バナー枠（asid: 51931 / 1327927）</div>
+    <div class="ad-row">
+      <!-- サイドバー上部 -->
+      <div id="im-d4fab33588484e92bf5d1878858cc083">
+        <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+        <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:51931,type:"banner",display:"inline",elementid:"im-d4fab33588484e92bf5d1878858cc083"})</script>
+      </div>
+      <!-- サイドバー下部 -->
+      <div id="im-85ef074cbbba420ba417e47c6c915370">
+        <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+        <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:1327927,type:"banner",display:"inline",elementid:"im-85ef074cbbba420ba417e47c6c915370"})</script>
+      </div>
     </div>
   </div>
 
-  <div class="ad-section">
-    <div class="ad-label">2-2. サイドバー下部（asid: 1327927）</div>
-    <div id="im-85ef074cbbba420ba417e47c6c915370">
-      <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
-      <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:1327927,type:"banner",display:"inline",elementid:"im-85ef074cbbba420ba417e47c6c915370"})</script>
-    </div>
-  </div>
-
-  <!-- 3. メインコンテンツ上部の2列バナー枠 -->
-  <div class="ad-section">
-    <div class="ad-label">3. メインコンテンツ上部 2列バナー（asid: 1327929 / 1327932）</div>
-    <div class="banner-row">
+  <!-- 3. 正方形に近いレクタングルバナー（コンテンツ上部2列：asid 1327929 / 1327932） -->
+  <div class="ad-group">
+    <div class="ad-title">3. 正方形に近いレクタングル枠（asid: 1327929 / 1327932）</div>
+    <div class="ad-row">
       <!-- 左側 -->
       <div id="im-926afa856a0f47bb898d8e0126dde957">
         <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
