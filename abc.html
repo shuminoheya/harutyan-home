@@ -2,12 +2,78 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>サンプル</title>
+  <title>i-mobile 広告表示テスト（完全版）</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+    .ad-section {
+      margin-bottom: 30px;
+      padding: 15px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+    }
+    .ad-label {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .banner-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
 </head>
 <body>
-  <h1>こんにちは</h1>
 
-  <!-- 外部JSファイルの読み込み -->
-  <script src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+  <h1>i-mobile 広告枠一覧（5箇所）</h1>
+
+  <!-- 1. ヘッダー右上のバナー枠 -->
+  <div class="ad-section">
+    <div class="ad-label">1. ヘッダーバナー（asid: 51932）</div>
+    <div id="im-29f50f245df64c18be7312df114eb76e">
+      <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+      <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:51932,type:"banner",display:"inline",elementid:"im-29f50f245df64c18be7312df114eb76e"})</script>
+    </div>
+  </div>
+
+  <!-- 2. サイドバーのバナー枠（2箇所） -->
+  <div class="ad-section">
+    <div class="ad-label">2-1. サイドバー上部（asid: 51931）</div>
+    <div id="im-d4fab33588484e92bf5d1878858cc083">
+      <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+      <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:51931,type:"banner",display:"inline",elementid:"im-d4fab33588484e92bf5d1878858cc083"})</script>
+    </div>
+  </div>
+
+  <div class="ad-section">
+    <div class="ad-label">2-2. サイドバー下部（asid: 1327927）</div>
+    <div id="im-85ef074cbbba420ba417e47c6c915370">
+      <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+      <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:1327927,type:"banner",display:"inline",elementid:"im-85ef074cbbba420ba417e47c6c915370"})</script>
+    </div>
+  </div>
+
+  <!-- 3. メインコンテンツ上部の2列バナー枠 -->
+  <div class="ad-section">
+    <div class="ad-label">3. メインコンテンツ上部 2列バナー（asid: 1327929 / 1327932）</div>
+    <div class="banner-row">
+      <!-- 左側 -->
+      <div id="im-926afa856a0f47bb898d8e0126dde957">
+        <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+        <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:1327929,type:"banner",display:"inline",elementid:"im-926afa856a0f47bb898d8e0126dde957"})</script>
+      </div>
+      <!-- 右側 -->
+      <div id="im-da30679dad3341afa56bb60547c7d2b4">
+        <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20181121"></script>
+        <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:12355,mid:27710,asid:1327932,type:"banner",display:"inline",elementid:"im-da30679dad3341afa56bb60547c7d2b4"})</script>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
